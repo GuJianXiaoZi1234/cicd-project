@@ -36,10 +36,8 @@ jobs:
       - name: 拉代码
         uses: actions/checkout@v5
 
-      - name: 装 Node
-        uses: actions/setup-node@v5
-        with:
-          node-version: 24
+      - name: 检查 Node
+        run: node -v && npm -v
 
       - name: 装依赖
         run: npm ci
