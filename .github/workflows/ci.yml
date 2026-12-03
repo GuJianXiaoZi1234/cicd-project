@@ -45,7 +45,7 @@ jobs:
       - name: 跑测试
         run: npm test
 
-       - name: 部署并重启
+      - name: 部署并重启
         run: |
           sudo systemctl restart cicd-app
           for i in $(seq 1 10); do
