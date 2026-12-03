@@ -45,10 +45,9 @@ jobs:
       - name: 跑测试
         run: npm test
 
-      - name: 部署并重启
+       - name: 部署并重启
         run: |
-          pkill -f "node src/index.js" || true
-          setsid nohup node src/index.js > ~/app.log 2>&1 < /dev/null &
+          sudo systemctl restart cicd-app
           for i in $(seq 1 10); do
             if curl -fsS http://127.0.0.1:3000/; then
               echo
@@ -58,5 +57,5 @@ jobs:
             sleep 1
           done
           echo "部署失败，日志："
-          cat ~/app.log
+          sudo journalctl -u cicd-app -n 30 --no-pager
           exit 1
